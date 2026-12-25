@@ -1,0 +1,148 @@
+/* Meow Paw Quest — Scoped WP Admin Styling (#F67436 unified brand palette) */
+
+.mpq-admin-wrap {
+	max-width: 1080px;
+	margin-top: 18px;
+}
+
+.mpq-admin-hero {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	background: linear-gradient(135deg, #f67436 0%, #fb9558 65%, #ffd2a8 100%);
+	color: #ffffff;
+	padding: 20px 24px;
+	border-radius: 18px;
+	box-shadow: 0 10px 24px rgba(246, 116, 54, 0.25);
+	margin-bottom: 18px;
+}
+
+.mpq-admin-hero h1 {
+	color: #ffffff;
+	margin: 0 0 6px;
+	font-size: 26px;
+	font-weight: 800;
+}
+
+.mpq-admin-hero p {
+	margin: 0;
+	font-size: 14px;
+	color: #fff8f2;
+}
+
+.mpq-admin-hero code {
+	background: rgba(255, 255, 255, 0.92);
+	color: #c24b15;
+	padding: 2px 8px;
+	border-radius: 6px;
+	font-weight: 700;
+}
+
+.mpq-admin-logo {
+	width: 72px;
+	height: 72px;
+	border-radius: 50%;
+	object-fit: cover;
+	background: #ffffff;
+	border: 3px solid #fff3e8;
+	flex-shrink: 0;
+}
+
+.mpq-admin-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 16px;
+}
+
+.mpq-admin-tabs a {
+	text-decoration: none;
+	padding: 9px 16px;
+	border-radius: 999px;
+	background: #ffffff;
+	color: #5a2e1b;
+	font-weight: 700;
+	border: 1.5px solid #ffd5b8;
+	transition: all 0.16s ease;
+}
+
+.mpq-admin-tabs a:hover {
+	border-color: #f67436;
+	color: #de5a1e;
+}
+
+.mpq-admin-tabs a.active {
+	background: #f67436;
+	border-color: #f67436;
+	color: #ffffff;
+}
+
+.mpq-admin-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+	gap: 14px;
+	margin-bottom: 16px;
+}
+
+.mpq-stat-card {
+	background: #ffffff;
+	border: 1.5px solid #ffe0ca;
+	border-radius: 14px;
+	padding: 16px 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.mpq-stat-card span {
+	color: #85523b;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.mpq-stat-card strong {
+	color: #de5a1e;
+	font-size: 28px;
+	font-weight: 900;
+	line-height: 1;
+}
+
+.mpq-admin-card {
+	background: #ffffff;
+	border: 1.5px solid #ffe0ca;
+	border-radius: 14px;
+	padding: 18px 20px;
+	margin-bottom: 16px;
+}
+
+.mpq-admin-card h2 {
+	margin-top: 0;
+	color: #5a2e1b;
+}
+
+.mpq-btn-primary {
+	background: #f67436 !important;
+	border-color: #de5a1e !important;
+	color: #ffffff !important;
+	border-radius: 8px !important;
+	font-weight: 700 !important;
+	padding: 4px 16px !important;
+}
+
+.mpq-btn-primary:hover {
+	background: #de5a1e !important;
+}
+
+.mpq-inline-form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.mpq-compat-list {
+	margin: 8px 0 0 18px;
+	list-style: disc;
+	color: #5a2e1b;
+	line-height: 1.8;
+}

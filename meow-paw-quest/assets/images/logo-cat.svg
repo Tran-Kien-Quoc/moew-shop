@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Meow Paw Quest Logo">
+  <title>Meow Paw Quest</title>
+  <!-- Cute smiling orange cat logo faithfully recreated from 2.jpg (#F67436) -->
+  <g fill="#F67436">
+    <!-- Left ear outer + inner cutout via evenodd -->
+    <path fill-rule="evenodd" d="
+      M126 232
+      C124 190 129 124 139 97
+      C144 86 154 84 166 90
+      C189 101 217 121 232 136
+      C243 133 250 132 256 132
+      C262 132 269 133 280 136
+      C295 121 323 101 346 90
+      C358 84 368 86 373 97
+      C383 124 388 190 386 232
+      C393 252 396 271 394 290
+      C389 327 368 351 345 362
+      C360 382 370 407 374 432
+      L284 432
+      C296 410 315 397 332 390
+      C340 387 341 378 335 370
+      C324 373 309 376 293 375
+      C290 375 289 369 294 367
+      C334 362 365 340 374 301
+      C379 278 377 254 368 234
+      C345 232 325 224 309 211
+      C284 191 268 164 256 149
+      C244 164 228 191 203 211
+      C187 224 167 232 144 234
+      C135 254 133 278 138 301
+      C147 340 178 362 218 367
+      C223 369 222 375 219 375
+      C203 376 188 373 177 370
+      C171 378 172 387 180 390
+      C197 397 216 410 228 432
+      L138 432
+      C142 407 152 382 167 362
+      C144 351 123 327 118 290
+      C116 271 119 252 126 232 Z
+      M152 117
+      C146 138 143 174 143 200
+      C163 185 186 164 205 144
+      C189 131 169 119 156 114
+      C154 113 153 114 152 117 Z
+      M360 117
+      C359 114 358 113 356 114
+      C343 119 323 131 307 144
+      C326 164 349 185 369 200
+      C369 174 366 138 360 117 Z
+    "/>
+    <!-- Left smiling eye -->
+    <path d="M188 265 C193 247 218 247 224 265" fill="none" stroke="#F67436" stroke-width="11" stroke-linecap="round"/>
+    <!-- Right smiling eye -->
+    <path d="M288 265 C294 247 319 247 324 265" fill="none" stroke="#F67436" stroke-width="11" stroke-linecap="round"/>
+    <!-- Cute nose -->
+    <path d="M242 278 C242 271 270 271 270 278 C270 285 260 294 256 294 C252 294 242 285 242 278 Z"/>
+    <!-- Cute smiling W mouth -->
+    <path d="M225 301 C228 318 250 320 256 302 C262 320 284 318 287 301" fill="none" stroke="#F67436" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Left whiskers -->
+    <line x1="108" y1="286" x2="177" y2="288" stroke="#F67436" stroke-width="7.5" stroke-linecap="round"/>
+    <line x1="110" y1="305" x2="176" y2="300" stroke="#F67436" stroke-width="7.5" stroke-linecap="round"/>
+    <line x1="116" y1="324" x2="179" y2="311" stroke="#F67436" stroke-width="7.5" stroke-linecap="round"/>
+    <!-- Right whiskers -->
+    <line x1="404" y1="286" x2="335" y2="288" stroke="#F67436" stroke-width="7.5" stroke-linecap="round"/>
+    <line x1="402" y1="305" x2="336" y2="300" stroke="#F67436" stroke-width="7.5" stroke-linecap="round"/>
+    <line x1="396" y1="324" x2="333" y2="311" stroke="#F67436" stroke-width="7.5" stroke-linecap="round"/>
+  </g>
+</svg>

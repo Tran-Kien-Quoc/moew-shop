@@ -1,0 +1,1783 @@
+/* ==========================================================================
+   Meow Paw Quest — Chibi Orange Game Theme
+   Layout inspired by 1.jpg | Logo from 2.jpg | Palette unified on #F67436
+   Strictly scoped inside .mpq-app-root to guarantee ZERO conflicts with
+   Contact Form 7, WooCommerce, Payoneer, PayPal, Tidio Chat, Rank Math, WPCode
+   ========================================================================== */
+
+.mpq-app-root {
+	--mpq-primary: #f67436;
+	--mpq-primary-dark: #de5a1e;
+	--mpq-primary-deep: #b84212;
+	--mpq-peach: #ffbc8f;
+	--mpq-peach-soft: #ffe4cf;
+	--mpq-cream: #fff8f2;
+	--mpq-white: #ffffff;
+	--mpq-cocoa: #5a2e1b;
+	--mpq-cocoa-soft: #85523b;
+	--mpq-gold: #ffd166;
+	--mpq-mint: #2eb872;
+	--mpq-mint-soft: #daf7e8;
+	--mpq-panel-bg: rgba(255, 244, 235, 0.88);
+	--mpq-card-bg: rgba(255, 255, 255, 0.94);
+	--mpq-shadow-lg: 0 18px 42px rgba(138, 52, 14, 0.18);
+	--mpq-shadow-sm: 0 6px 18px rgba(138, 52, 14, 0.1);
+	--mpq-radius-xl: 28px;
+	--mpq-radius-lg: 20px;
+	--mpq-radius-md: 16px;
+	--mpq-radius-pill: 999px;
+
+	box-sizing: border-box;
+	width: 100%;
+	margin: 18px auto;
+	font-family: "Nunito", "Quicksand", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	color: var(--mpq-cocoa);
+	line-height: 1.45;
+	-webkit-font-smoothing: antialiased;
+}
+
+.mpq-app-root *,
+.mpq-app-root *::before,
+.mpq-app-root *::after {
+	box-sizing: border-box;
+}
+
+/* Soft Warm Orange Gradient Stage (mirrors 1.jpg's dreamy backdrop) */
+.mpq-app-root .mpq-stage {
+	position: relative;
+	overflow: hidden;
+	border-radius: 32px;
+	padding: 22px 24px 28px;
+	background:
+		radial-gradient(circle at 12% 14%, rgba(255, 232, 198, 0.8) 0%, transparent 40%),
+		radial-gradient(circle at 90% 82%, rgba(255, 204, 153, 0.72) 0%, transparent 42%),
+		linear-gradient(135deg, #f67436 0%, #fb9457 44%, #fcbd87 82%, #ffe6ce 100%);
+	box-shadow: var(--mpq-shadow-lg);
+}
+
+/* Floating backdrop sparkles */
+.mpq-app-root .mpq-backdrop-sparkles {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: 0;
+}
+
+.mpq-app-root .mpq-sparkle {
+	position: absolute;
+	color: rgba(255, 255, 255, 0.75);
+	font-size: 20px;
+	animation: mpqTwinkle 3.4s ease-in-out infinite;
+}
+
+.mpq-app-root .mpq-sp-1 { top: 20px; left: 32px; font-size: 22px; }
+.mpq-app-root .mpq-sp-2 { top: 58px; right: 90px; animation-delay: 0.9s; }
+.mpq-app-root .mpq-sp-3 { bottom: 26px; left: 46%; animation-delay: 1.5s; }
+.mpq-app-root .mpq-sp-4 { bottom: 18px; left: 26px; animation-delay: 2.2s; font-size: 16px; }
+
+/* Top Bar with Logo + Sparkle Display Clock */
+.mpq-app-root .mpq-topbar {
+	position: relative;
+	z-index: 2;
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 18px;
+}
+
+.mpq-app-root .mpq-brand-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	justify-self: start;
+	background: rgba(255, 255, 255, 0.92);
+	padding: 6px 16px 6px 6px;
+	border-radius: var(--mpq-radius-pill);
+	box-shadow: var(--mpq-shadow-sm);
+	border: 2px solid #ffe0ca;
+}
+
+.mpq-app-root .mpq-brand-logo-wrap {
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: #ffffff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+	border: 2px solid #ffcfb0;
+}
+
+.mpq-app-root .mpq-brand-logo {
+	width: 32px;
+	height: 32px;
+	object-fit: cover;
+	mix-blend-mode: multiply;
+}
+
+.mpq-app-root .mpq-brand-text {
+	font-weight: 900;
+	font-size: 15px;
+	color: var(--mpq-primary-dark);
+	letter-spacing: -0.2px;
+}
+
+.mpq-app-root .mpq-clock-wrap {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	justify-self: center;
+	color: #ffffff;
+	text-shadow: 0 4px 12px rgba(138, 52, 14, 0.35);
+}
+
+.mpq-app-root .mpq-clock-text {
+	font-size: 38px;
+	font-weight: 900;
+	letter-spacing: -1px;
+	line-height: 1;
+}
+
+.mpq-app-root .mpq-clock-sparkle {
+	font-size: 18px;
+	color: #fff5d6;
+	animation: mpqTwinkle 2.4s ease-in-out infinite;
+}
+
+.mpq-app-root .mpq-cs-right {
+	animation-delay: 1s;
+}
+
+.mpq-app-root .mpq-sound-btn {
+	justify-self: end;
+	width: 42px;
+	height: 42px;
+	border-radius: 50%;
+	border: 2px solid rgba(255, 255, 255, 0.9);
+	background: rgba(255, 255, 255, 0.85);
+	color: var(--mpq-cocoa);
+	cursor: pointer;
+	font-size: 18px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: var(--mpq-shadow-sm);
+	transition: transform 0.2s ease, background 0.2s ease;
+	padding: 0;
+}
+
+.mpq-app-root .mpq-sound-btn:hover {
+	transform: scale(1.08);
+	background: #ffffff;
+}
+
+/* Main Two-Column Grid (mirrors 1.jpg) */
+.mpq-app-root .mpq-grid {
+	position: relative;
+	z-index: 2;
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+	gap: 22px;
+	align-items: start;
+}
+
+/* LEFT COLUMN */
+.mpq-app-root .mpq-left-col {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+/* Chibi Room Card */
+.mpq-app-root .mpq-room-card {
+	position: relative;
+	border-radius: var(--mpq-radius-xl);
+	overflow: hidden;
+	background: #fff5ec;
+	border: 4px solid rgba(255, 255, 255, 0.9);
+	box-shadow: 0 14px 30px rgba(138, 52, 14, 0.22);
+}
+
+.mpq-app-root .mpq-room-svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	user-select: none;
+}
+
+.mpq-app-root .mpq-chibi-cat {
+	cursor: pointer;
+	outline: none;
+	transform-box: fill-box;
+	transform-origin: center bottom;
+}
+
+.mpq-app-root .mpq-cat-body {
+	transform-box: fill-box;
+	transform-origin: center bottom;
+	animation: mpqCatBreathe 3.2s ease-in-out infinite;
+}
+
+.mpq-app-root .mpq-cat-tail {
+	transform-box: fill-box;
+	transform-origin: 45px 48px;
+	animation: mpqTailWag 2.1s ease-in-out infinite;
+}
+
+.mpq-app-root .mpq-bell-charm {
+	transform-box: fill-box;
+	transform-origin: top center;
+	animation: mpqBellSway 4.2s ease-in-out infinite;
+}
+
+.mpq-app-root .mpq-cloud-drift {
+	animation: mpqCloudDrift 8s ease-in-out infinite;
+}
+
+.mpq-app-root .mpq-music-note {
+	animation: mpqNoteFloat 2.6s ease-in-out infinite;
+}
+
+.mpq-app-root .mpq-fairy-lights circle {
+	animation: mpqGlowPulse 2.8s ease-in-out infinite;
+}
+
+.mpq-app-root .mpq-fairy-lights circle:nth-child(even) {
+	animation-delay: 1.4s;
+}
+
+/* Reaction states triggered on quest completion or petting */
+.mpq-app-root .mpq-room-card[data-anim="pet"] .mpq-cat-body,
+.mpq-app-root .mpq-room-card[data-anim="brush"] .mpq-cat-body {
+	animation: mpqCatPurr 0.45s ease-in-out 4;
+}
+
+.mpq-app-root .mpq-room-card[data-anim="feed"] .mpq-cat-body {
+	animation: mpqCatMunch 0.35s ease-in-out 5;
+}
+
+.mpq-app-root .mpq-room-card[data-anim="play"] .mpq-cat-body,
+.mpq-app-root .mpq-room-card[data-anim="clean"] .mpq-cat-body,
+.mpq-app-root .mpq-room-card[data-anim="sand"] .mpq-cat-body {
+	animation: mpqCatJump 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 3;
+}
+
+.mpq-app-root .mpq-room-card[data-anim="play"] .mpq-yarn-ball {
+	animation: mpqYarnBounce 0.5s ease-in-out 4;
+}
+
+.mpq-app-root .mpq-room-card[data-anim="photo"] .mpq-cat-head {
+	animation: mpqPhotoPose 0.8s ease-in-out 2;
+}
+
+.mpq-app-root .mpq-yarn-ball {
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+.mpq-app-root .mpq-camera-flash {
+	position: absolute;
+	inset: 0;
+	background: #ffffff;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.mpq-app-root .mpq-camera-flash.is-flashing {
+	animation: mpqCameraFlash 0.65s ease-out;
+}
+
+/* Chat bubble over cat */
+.mpq-app-root .mpq-cat-bubble {
+	position: absolute;
+	top: 14px;
+	left: 50%;
+	transform: translateX(-50%);
+	background: rgba(255, 255, 255, 0.96);
+	color: var(--mpq-cocoa);
+	padding: 6px 14px;
+	border-radius: var(--mpq-radius-pill);
+	font-weight: 800;
+	font-size: 13px;
+	border: 2px solid #ffcfb0;
+	box-shadow: 0 6px 16px rgba(138, 52, 14, 0.14);
+	white-space: nowrap;
+	pointer-events: none;
+	z-index: 3;
+	transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.mpq-app-root .mpq-room-pet-hint {
+	position: absolute;
+	bottom: 10px;
+	right: 12px;
+	background: rgba(90, 46, 27, 0.72);
+	color: #fff8f2;
+	padding: 4px 10px;
+	border-radius: var(--mpq-radius-pill);
+	font-size: 11px;
+	font-weight: 700;
+	pointer-events: none;
+}
+
+/* Cute Fish-Shaped EXP Progress Bar (directly inspired by 1.jpg) */
+.mpq-app-root .mpq-fish-exp-wrap {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 4px 6px;
+}
+
+.mpq-app-root .mpq-fish-bar {
+	display: flex;
+	align-items: center;
+	flex: 1 1 250px;
+	min-width: 220px;
+}
+
+.mpq-app-root .mpq-fish-tail-svg {
+	width: 30px;
+	height: 28px;
+	margin-right: -6px;
+	z-index: 2;
+	flex-shrink: 0;
+}
+
+.mpq-app-root .mpq-fish-track {
+	position: relative;
+	flex: 1;
+	height: 30px;
+	border-radius: var(--mpq-radius-pill);
+	background: rgba(255, 255, 255, 0.58);
+	border: 2.5px solid #ffffff;
+	overflow: hidden;
+	box-shadow: var(--mpq-shadow-sm);
+}
+
+.mpq-app-root .mpq-fish-fill {
+	height: 100%;
+	background: linear-gradient(90deg, #f67436, #ff9d5c, #ffd166);
+	border-radius: var(--mpq-radius-pill);
+	transition: width 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mpq-app-root .mpq-fish-label {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 13px;
+	font-weight: 900;
+	color: var(--mpq-cocoa);
+	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+	pointer-events: none;
+}
+
+.mpq-app-root .mpq-fish-head {
+	width: 26px;
+	height: 30px;
+	margin-left: -14px;
+	border-radius: 0 50% 50% 0;
+	background: #ffd166;
+	border: 2.5px solid #ffffff;
+	border-left: 0;
+	position: relative;
+	z-index: 2;
+	flex-shrink: 0;
+}
+
+.mpq-app-root .mpq-fish-eye {
+	position: absolute;
+	top: 8px;
+	right: 7px;
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+	background: var(--mpq-cocoa);
+}
+
+.mpq-app-root .mpq-active-title-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	background: rgba(255, 255, 255, 0.94);
+	border: 2px solid #ffd8bd;
+	padding: 6px 14px;
+	border-radius: var(--mpq-radius-pill);
+	font-size: 12.5px;
+	font-weight: 800;
+	color: var(--mpq-primary-deep);
+	box-shadow: var(--mpq-shadow-sm);
+}
+
+/* Profile, Streak & Title Ladder Card */
+.mpq-app-root .mpq-profile-card {
+	background: var(--mpq-panel-bg);
+	backdrop-filter: blur(8px);
+	border-radius: var(--mpq-radius-xl);
+	border: 2px solid rgba(255, 255, 255, 0.92);
+	padding: 14px 16px;
+	box-shadow: var(--mpq-shadow-sm);
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.mpq-app-root .mpq-profile-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.mpq-app-root .mpq-avatar-wrap {
+	position: relative;
+	width: 50px;
+	height: 50px;
+	flex-shrink: 0;
+}
+
+.mpq-app-root .mpq-avatar {
+	width: 50px;
+	height: 50px;
+	border-radius: 50%;
+	object-fit: cover;
+	background: #ffffff;
+	border: 3px solid var(--mpq-primary);
+}
+
+.mpq-app-root .mpq-level-chip {
+	position: absolute;
+	bottom: -4px;
+	right: -6px;
+	background: var(--mpq-primary);
+	color: #ffffff;
+	font-size: 10px;
+	font-weight: 900;
+	padding: 2px 6px;
+	border-radius: var(--mpq-radius-pill);
+	border: 2px solid #ffffff;
+}
+
+.mpq-app-root .mpq-customer-meta {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	flex: 1;
+}
+
+.mpq-app-root .mpq-name-title-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+}
+
+.mpq-app-root .mpq-customer-name {
+	font-size: 15px;
+	font-weight: 900;
+	color: var(--mpq-cocoa);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.mpq-app-root .mpq-name-title-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	padding: 2px 9px;
+	border-radius: var(--mpq-radius-pill);
+	background: linear-gradient(135deg, #fff1e4, #ffe0c4);
+	border: 1.5px solid var(--mpq-primary);
+	color: var(--mpq-primary-deep);
+	font-size: 10.5px;
+	font-weight: 900;
+	white-space: nowrap;
+	line-height: 1.3;
+}
+
+.mpq-app-root .mpq-name-title-badge[hidden] {
+	display: none !important;
+}
+
+.mpq-app-root .mpq-customer-sub {
+	font-size: 12px;
+	color: var(--mpq-cocoa-soft);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.mpq-app-root .mpq-streak-box {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	background: #ffffff;
+	border: 2px solid #ffcfb0;
+	border-radius: 16px;
+	padding: 6px 12px;
+	flex-shrink: 0;
+}
+
+.mpq-app-root .mpq-streak-fire {
+	font-size: 20px;
+	line-height: 1;
+}
+
+.mpq-app-root .mpq-streak-box strong {
+	display: block;
+	font-size: 13px;
+	font-weight: 900;
+	color: var(--mpq-primary-dark);
+	line-height: 1.1;
+}
+
+.mpq-app-root .mpq-streak-box small {
+	display: block;
+	font-size: 11px;
+	color: var(--mpq-cocoa-soft);
+}
+
+.mpq-app-root .mpq-guest-banner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	background: #fff2e4;
+	border: 1.5px dashed var(--mpq-primary);
+	border-radius: 14px;
+	padding: 10px 12px;
+	font-size: 12.5px;
+}
+
+.mpq-app-root .mpq-guest-banner[hidden],
+.mpq-app-root .mpq-account-actions[hidden] {
+	display: none !important;
+}
+
+.mpq-app-root .mpq-account-actions {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	background: rgba(255, 255, 255, 0.78);
+	border: 1.5px solid #ffd5b8;
+	border-radius: 14px;
+	padding: 7px 12px;
+}
+
+.mpq-app-root .mpq-account-status {
+	font-size: 12px;
+	font-weight: 800;
+	color: #197948;
+}
+
+.mpq-app-root .mpq-logout-btn {
+	background: #ffffff;
+	color: var(--mpq-cocoa);
+	border: 1.5px solid #f5b994;
+	padding: 6px 12px;
+	font-size: 12px;
+}
+
+.mpq-app-root .mpq-logout-btn:hover {
+	background: #feeae8;
+	border-color: #d92d20;
+	color: #b42318;
+	transform: translateY(-1px);
+}
+
+.mpq-app-root .mpq-title-ladder {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 7px;
+}
+
+.mpq-app-root .mpq-tier-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 5px 10px;
+	border-radius: var(--mpq-radius-pill);
+	font-size: 11.5px;
+	font-weight: 800;
+	background: rgba(255, 255, 255, 0.55);
+	color: var(--mpq-cocoa-soft);
+	border: 1.5px solid #ffd8bd;
+	opacity: 0.72;
+}
+
+.mpq-app-root .mpq-tier-pill span {
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: #e6c6af;
+	color: var(--mpq-cocoa);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 10px;
+	font-weight: 900;
+}
+
+.mpq-app-root .mpq-tier-pill em {
+	font-style: normal;
+	font-weight: 700;
+	font-size: 10.5px;
+	opacity: 0.82;
+}
+
+.mpq-app-root .mpq-tier-pill.is-unlocked {
+	background: #ffffff;
+	color: var(--mpq-primary-deep);
+	border-color: var(--mpq-primary);
+	opacity: 1;
+	box-shadow: 0 3px 10px rgba(246, 116, 54, 0.14);
+}
+
+.mpq-app-root .mpq-tier-pill.is-unlocked span {
+	background: var(--mpq-primary);
+	color: #ffffff;
+}
+
+/* RIGHT PANEL (translucent glass panel mirroring 1.jpg) */
+.mpq-app-root .mpq-right-panel {
+	background: var(--mpq-panel-bg);
+	backdrop-filter: blur(10px);
+	border-radius: var(--mpq-radius-xl);
+	border: 2.5px solid rgba(255, 255, 255, 0.92);
+	padding: 18px;
+	box-shadow: 0 14px 32px rgba(138, 52, 14, 0.16);
+	display: flex;
+	flex-direction: column;
+	gap: 13px;
+}
+
+/* Top Stat Pills inside Right Panel (mirrors 1.jpg Currency / XP / Steps) */
+.mpq-app-root .mpq-stats-pillbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	background: rgba(90, 46, 27, 0.88);
+	color: #fff8f2;
+	padding: 7px 12px;
+	border-radius: var(--mpq-radius-pill);
+	width: fit-content;
+	max-width: 100%;
+	box-shadow: 0 4px 12px rgba(90, 46, 27, 0.2);
+}
+
+.mpq-app-root .mpq-stat-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 12.5px;
+	font-weight: 700;
+	padding-right: 8px;
+	border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.mpq-app-root .mpq-stat-pill:last-child {
+	border-right: none;
+	padding-right: 0;
+}
+
+.mpq-app-root .mpq-stat-pill strong {
+	color: var(--mpq-gold);
+	font-weight: 900;
+}
+
+/* Main Tab Bar */
+.mpq-app-root .mpq-tab-bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.mpq-app-root .mpq-tab-btn {
+	flex: 1 1 auto;
+	border: 2px solid #ffd5b8;
+	background: rgba(255, 255, 255, 0.72);
+	color: var(--mpq-cocoa);
+	border-radius: var(--mpq-radius-pill);
+	padding: 8px 12px;
+	font-family: inherit;
+	font-weight: 800;
+	font-size: 12.5px;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	transition: all 0.2s ease;
+}
+
+.mpq-app-root .mpq-tab-btn:hover {
+	background: #ffffff;
+	border-color: var(--mpq-primary);
+}
+
+.mpq-app-root .mpq-tab-btn.is-active {
+	background: var(--mpq-primary);
+	border-color: var(--mpq-primary);
+	color: #ffffff;
+	box-shadow: 0 6px 14px rgba(246, 116, 54, 0.3);
+}
+
+.mpq-app-root .mpq-tab-count {
+	background: rgba(90, 46, 27, 0.12);
+	padding: 1px 7px;
+	border-radius: var(--mpq-radius-pill);
+	font-size: 11px;
+	font-weight: 900;
+}
+
+.mpq-app-root .mpq-tab-btn.is-active .mpq-tab-count {
+	background: rgba(255, 255, 255, 0.25);
+	color: #ffffff;
+}
+
+/* Filter chips (mirrors 1.jpg #study, #health...) */
+.mpq-app-root .mpq-filter-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-bottom: 10px;
+}
+
+.mpq-app-root .mpq-filter-chip {
+	border: none;
+	border-radius: var(--mpq-radius-pill);
+	padding: 5px 11px;
+	background: rgba(246, 116, 54, 0.13);
+	color: var(--mpq-cocoa);
+	font-family: inherit;
+	font-size: 11.5px;
+	font-weight: 800;
+	cursor: pointer;
+	transition: all 0.18s ease;
+}
+
+.mpq-app-root .mpq-filter-chip:hover {
+	background: rgba(246, 116, 54, 0.24);
+}
+
+.mpq-app-root .mpq-filter-chip.is-active {
+	background: #ffffff;
+	color: var(--mpq-primary-dark);
+	box-shadow: 0 3px 8px rgba(138, 52, 14, 0.12);
+}
+
+/* Quest Cards List (mirrors 1.jpg rounded quest rows) */
+.mpq-app-root .mpq-quest-list {
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+	max-height: 410px;
+	overflow-y: auto;
+	padding-right: 4px;
+}
+
+.mpq-app-root .mpq-quest-card {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	background: var(--mpq-card-bg);
+	border-radius: var(--mpq-radius-md);
+	border: 2px solid #ffe5d2;
+	padding: 11px 13px;
+	box-shadow: 0 4px 12px rgba(138, 52, 14, 0.06);
+	transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.mpq-app-root .mpq-quest-card:hover {
+	transform: translateY(-1px);
+	border-color: var(--mpq-peach);
+}
+
+.mpq-app-root .mpq-quest-card.is-completed {
+	background: rgba(255, 250, 245, 0.78);
+	border-color: #c7ecd8;
+}
+
+.mpq-app-root .mpq-quest-ico {
+	width: 40px;
+	height: 40px;
+	border-radius: 13px;
+	background: #fff0e4;
+	border: 1.5px solid #ffd5b8;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 20px;
+	flex-shrink: 0;
+}
+
+.mpq-app-root .mpq-quest-info {
+	flex: 1;
+	min-width: 0;
+}
+
+.mpq-app-root .mpq-quest-title {
+	margin: 0;
+	font-size: 14.5px;
+	font-weight: 900;
+	color: var(--mpq-cocoa);
+	line-height: 1.2;
+}
+
+.mpq-app-root .mpq-quest-meta {
+	margin-top: 3px;
+	font-size: 11.5px;
+	font-weight: 700;
+	color: var(--mpq-cocoa-soft);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.mpq-app-root .mpq-reward-tag {
+	color: var(--mpq-primary-dark);
+	font-weight: 800;
+}
+
+/* Chunky Pill Buttons */
+.mpq-app-root .mpq-btn-pill {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	border: none;
+	border-radius: var(--mpq-radius-pill);
+	padding: 8px 15px;
+	font-family: inherit;
+	font-size: 12.5px;
+	font-weight: 900;
+	cursor: pointer;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+	flex-shrink: 0;
+}
+
+.mpq-app-root .mpq-btn-primary {
+	background: linear-gradient(135deg, #f67436, #de5a1e);
+	color: #ffffff;
+	box-shadow: 0 4px 12px rgba(246, 116, 54, 0.32);
+}
+
+.mpq-app-root .mpq-btn-primary:hover:not(:disabled) {
+	transform: translateY(-1px);
+	box-shadow: 0 6px 16px rgba(246, 116, 54, 0.42);
+}
+
+.mpq-app-root .mpq-btn-primary:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+	box-shadow: none;
+}
+
+.mpq-app-root .mpq-btn-done {
+	background: var(--mpq-mint-soft);
+	color: #197948;
+	border: 1.5px solid #9be1be;
+	cursor: default;
+}
+
+.mpq-app-root .mpq-btn-accent {
+	background: #ffd9b8;
+	color: var(--mpq-cocoa);
+	border: 2px solid #ffffff;
+}
+
+.mpq-app-root .mpq-btn-accent:hover {
+	background: var(--mpq-gold);
+}
+
+/* Voucher Shop Grid (15%, 20%, 30% tickets) */
+.mpq-app-root .mpq-panel-intro {
+	margin-bottom: 10px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.mpq-app-root .mpq-panel-intro strong {
+	font-size: 14px;
+	font-weight: 900;
+	color: var(--mpq-cocoa);
+}
+
+.mpq-app-root .mpq-panel-intro span {
+	font-size: 12px;
+	color: var(--mpq-cocoa-soft);
+}
+
+.mpq-app-root .mpq-voucher-grid {
+	display: flex;
+	flex-direction: column;
+	gap: 11px;
+}
+
+.mpq-app-root .mpq-voucher-ticket {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	background: #ffffff;
+	border-radius: 18px;
+	border: 2px solid #ffcfb0;
+	padding: 12px 14px;
+	box-shadow: 0 5px 14px rgba(138, 52, 14, 0.08);
+	overflow: hidden;
+}
+
+.mpq-app-root .mpq-voucher-badge {
+	width: 78px;
+	height: 68px;
+	border-radius: 14px;
+	background: linear-gradient(135deg, #f67436, #ff9957);
+	color: #ffffff;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	border-right: 3px dashed #ffe6d2;
+}
+
+.mpq-app-root .mpq-voucher-badge strong {
+	font-size: 24px;
+	font-weight: 900;
+	line-height: 1;
+}
+
+.mpq-app-root .mpq-voucher-badge small {
+	font-size: 10px;
+	font-weight: 800;
+	letter-spacing: 0.4px;
+	text-transform: uppercase;
+	opacity: 0.92;
+}
+
+.mpq-app-root .mpq-voucher-body {
+	flex: 1;
+	min-width: 0;
+}
+
+.mpq-app-root .mpq-voucher-body h4 {
+	margin: 0;
+	font-size: 14.5px;
+	font-weight: 900;
+	color: var(--mpq-cocoa);
+}
+
+.mpq-app-root .mpq-voucher-body p {
+	margin: 3px 0 0;
+	font-size: 12px;
+	color: var(--mpq-cocoa-soft);
+	font-weight: 700;
+}
+
+/* My Vouchers Wallet List */
+.mpq-app-root .mpq-wallet-list {
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+	max-height: 350px;
+	overflow-y: auto;
+	padding-right: 4px;
+}
+
+.mpq-app-root .mpq-wallet-item {
+	background: #ffffff;
+	border-radius: 16px;
+	border: 2px solid #ffe0ca;
+	padding: 11px 13px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.mpq-app-root .mpq-code-pill {
+	display: inline-block;
+	font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+	font-size: 13.5px;
+	font-weight: 900;
+	background: #fff2e6;
+	color: var(--mpq-primary-deep);
+	border: 1.5px dashed var(--mpq-primary);
+	border-radius: 8px;
+	padding: 3px 9px;
+	letter-spacing: 0.5px;
+}
+
+.mpq-app-root .mpq-wallet-meta {
+	font-size: 11.5px;
+	color: var(--mpq-cocoa-soft);
+	margin-top: 4px;
+}
+
+.mpq-app-root .mpq-status-tag {
+	font-size: 10.5px;
+	font-weight: 800;
+	padding: 2px 8px;
+	border-radius: var(--mpq-radius-pill);
+}
+
+.mpq-app-root .mpq-status-active {
+	background: var(--mpq-mint-soft);
+	color: #197948;
+}
+
+.mpq-app-root .mpq-status-used,
+.mpq-app-root .mpq-status-expired {
+	background: #f1e6de;
+	color: #826252;
+}
+
+.mpq-app-root .mpq-loading-box,
+.mpq-app-root .mpq-empty-box {
+	background: rgba(255, 255, 255, 0.72);
+	border: 1.5px dashed #f5b994;
+	border-radius: 16px;
+	padding: 22px 16px;
+	text-align: center;
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--mpq-cocoa-soft);
+}
+
+/* Panel Footer */
+.mpq-app-root .mpq-panel-footer {
+	margin-top: auto;
+	padding-top: 10px;
+	border-top: 1.5px dashed #f4c6a5;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.mpq-app-root .mpq-daily-summary {
+	display: flex;
+	flex-direction: column;
+}
+
+.mpq-app-root .mpq-summary-badge {
+	font-size: 13px;
+	font-weight: 900;
+	color: var(--mpq-cocoa);
+}
+
+.mpq-app-root .mpq-summary-tip {
+	font-size: 11px;
+	color: var(--mpq-cocoa-soft);
+	font-weight: 700;
+}
+
+/* Toast Notifications */
+.mpq-app-root .mpq-toast-stack {
+	position: fixed;
+	bottom: 24px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 99990;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	pointer-events: none;
+}
+
+.mpq-app-root .mpq-toast {
+	background: #5a2e1b;
+	color: #fff8f2;
+	padding: 10px 18px;
+	border-radius: var(--mpq-radius-pill);
+	font-size: 13px;
+	font-weight: 800;
+	box-shadow: 0 10px 24px rgba(90, 46, 27, 0.35);
+	border: 2px solid #ffbe8f;
+	animation: mpqToastIn 0.28s ease-out;
+}
+
+.mpq-app-root .mpq-toast.is-error {
+	background: #a82818;
+	border-color: #ffc5bd;
+}
+
+/* Level-up Modal */
+.mpq-app-root .mpq-modal-backdrop {
+	position: fixed;
+	inset: 0;
+	background: rgba(63, 32, 19, 0.56);
+	backdrop-filter: blur(4px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 99995;
+	padding: 16px;
+}
+
+.mpq-app-root .mpq-modal-backdrop[hidden] {
+	display: none !important;
+}
+
+.mpq-app-root .mpq-modal-card {
+	background: #fffaf5;
+	border-radius: 28px;
+	border: 4px solid var(--mpq-primary);
+	padding: 28px 26px;
+	max-width: 380px;
+	width: 100%;
+	text-align: center;
+	box-shadow: 0 24px 60px rgba(63, 32, 19, 0.35);
+	animation: mpqPopIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mpq-app-root .mpq-modal-confetti {
+	font-size: 24px;
+	margin-bottom: 6px;
+}
+
+.mpq-app-root .mpq-modal-logo {
+	width: 82px;
+	height: 82px;
+	border-radius: 50%;
+	object-fit: cover;
+	background: #ffffff;
+	border: 3px solid #ffd5b8;
+	margin: 0 auto 10px;
+	display: block;
+}
+
+.mpq-app-root .mpq-modal-card h3 {
+	margin: 0;
+	font-size: 22px;
+	font-weight: 900;
+	color: var(--mpq-primary-dark);
+}
+
+.mpq-app-root .mpq-modal-level {
+	margin: 6px 0 0;
+	font-size: 16px;
+	font-weight: 900;
+	color: var(--mpq-cocoa);
+}
+
+.mpq-app-root .mpq-modal-rank {
+	display: inline-block;
+	margin: 8px 0;
+	padding: 6px 16px;
+	border-radius: var(--mpq-radius-pill);
+	background: #ffe6d2;
+	color: var(--mpq-primary-deep);
+	font-weight: 900;
+	font-size: 15px;
+}
+
+.mpq-app-root .mpq-modal-desc {
+	margin: 4px 0 18px;
+	font-size: 13px;
+	color: var(--mpq-cocoa-soft);
+}
+
+/* Custom sleek scrollbar inside right lists */
+.mpq-app-root .mpq-quest-list::-webkit-scrollbar,
+.mpq-app-root .mpq-wallet-list::-webkit-scrollbar {
+	width: 6px;
+}
+
+.mpq-app-root .mpq-quest-list::-webkit-scrollbar-thumb,
+.mpq-app-root .mpq-wallet-list::-webkit-scrollbar-thumb {
+	background: #f5b994;
+	border-radius: 99px;
+}
+
+/* Animations */
+@keyframes mpqCatBreathe {
+	0%, 100% { transform: scaleY(1) scaleX(1); }
+	50% { transform: scaleY(1.028) scaleX(0.988); }
+}
+
+@keyframes mpqTailWag {
+	0%, 100% { transform: rotate(-6deg); }
+	50% { transform: rotate(10deg); }
+}
+
+@keyframes mpqBellSway {
+	0%, 100% { transform: rotate(-4deg); }
+	50% { transform: rotate(4deg); }
+}
+
+@keyframes mpqCloudDrift {
+	0%, 100% { transform: translateX(0); }
+	50% { transform: translateX(10px); }
+}
+
+@keyframes mpqNoteFloat {
+	0%, 100% { transform: translateY(0); opacity: 0.7; }
+	50% { transform: translateY(-7px); opacity: 1; }
+}
+
+@keyframes mpqGlowPulse {
+	0%, 100% { opacity: 0.78; }
+	50% { opacity: 1; }
+}
+
+@keyframes mpqTwinkle {
+	0%, 100% { transform: scale(0.85); opacity: 0.5; }
+	50% { transform: scale(1.18); opacity: 1; }
+}
+
+@keyframes mpqCatPurr {
+	0%, 100% { transform: rotate(0deg) scale(1); }
+	25% { transform: rotate(-3deg) scale(1.04, 0.96); }
+	75% { transform: rotate(3deg) scale(0.97, 1.04); }
+}
+
+@keyframes mpqCatMunch {
+	0%, 100% { transform: translateY(0) scale(1); }
+	50% { transform: translateY(5px) scale(1.06, 0.93); }
+}
+
+@keyframes mpqCatJump {
+	0%, 100% { transform: translateY(0) scale(1); }
+	45% { transform: translateY(-28px) scale(0.95, 1.06); }
+	75% { transform: translateY(2px) scale(1.06, 0.92); }
+}
+
+@keyframes mpqYarnBounce {
+	0%, 100% { transform: translate(0, 0) rotate(0deg); }
+	50% { transform: translate(26px, -24px) rotate(140deg); }
+}
+
+@keyframes mpqPhotoPose {
+	0%, 100% { transform: translate(0, -34px) rotate(0deg); }
+	50% { transform: translate(0, -38px) rotate(-6deg); }
+}
+
+@keyframes mpqCameraFlash {
+	0% { opacity: 0.95; }
+	100% { opacity: 0; }
+}
+
+@keyframes mpqToastIn {
+	from { opacity: 0; transform: translateY(10px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mpqPopIn {
+	from { opacity: 0; transform: scale(0.85); }
+	to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes mpqFloatUp {
+	0% { opacity: 1; transform: translateY(0) scale(0.8); }
+	100% { opacity: 0; transform: translateY(-68px) scale(1.2); }
+}
+
+.mpq-app-root .mpq-fx-item {
+	animation: mpqFloatUp 1.15s ease-out forwards;
+}
+
+/* ==========================================================================
+   v1.1.0: Topbar Time-of-Day Pill + Real-Time Dawn / Day / Sunset / Night
+   ========================================================================== */
+.mpq-app-root .mpq-topbar-actions {
+	justify-self: end;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.mpq-app-root .mpq-icon-pill {
+	height: 40px;
+	padding: 0 12px;
+	border-radius: var(--mpq-radius-pill);
+	border: 2px solid rgba(255, 255, 255, 0.9);
+	background: rgba(255, 255, 255, 0.88);
+	color: var(--mpq-cocoa);
+	font-family: inherit;
+	font-size: 12.5px;
+	font-weight: 800;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	box-shadow: var(--mpq-shadow-sm);
+	transition: transform 0.2s ease, background 0.2s ease;
+	white-space: nowrap;
+}
+
+.mpq-app-root .mpq-icon-pill:hover {
+	transform: translateY(-1px);
+	background: #ffffff;
+}
+
+/* Stage backdrop adapts cleanly across Dawn / Day / Sunset / Night */
+.mpq-app-root[data-time-of-day="dawn"] .mpq-stage {
+	background:
+		radial-gradient(circle at 12% 14%, rgba(255, 214, 224, 0.72) 0%, transparent 40%),
+		linear-gradient(135deg, #f37f57 0%, #fb9e7f 46%, #ffd2ba 84%, #fff0e4 100%);
+}
+
+.mpq-app-root[data-time-of-day="sunset"] .mpq-stage {
+	background:
+		radial-gradient(circle at 16% 18%, rgba(255, 196, 128, 0.55) 0%, transparent 42%),
+		linear-gradient(135deg, #c94c24 0%, #f67436 45%, #fb9d5a 82%, #ffd79e 100%);
+}
+
+.mpq-app-root[data-time-of-day="night"] .mpq-stage {
+	background:
+		radial-gradient(circle at 16% 12%, rgba(246, 116, 54, 0.34) 0%, transparent 42%),
+		radial-gradient(circle at 88% 82%, rgba(124, 92, 168, 0.42) 0%, transparent 42%),
+		linear-gradient(135deg, #2b2342 0%, #41325a 52%, #68424d 100%);
+}
+
+.mpq-app-root[data-time-of-day="night"] .mpq-fish-label {
+	color: #5a2e1b;
+}
+
+.mpq-app-root[data-time-of-day="night"] .mpq-brand-pill {
+	background: rgba(255, 248, 242, 0.94);
+}
+
+.mpq-app-root[data-time-of-day="night"] .mpq-sparkle {
+	color: #ffe399;
+}
+
+/* Sky layers inside the room window */
+.mpq-app-root .mpq-sky,
+.mpq-app-root .mpq-win-sun,
+.mpq-app-root .mpq-win-moon,
+.mpq-app-root .mpq-bulb-halo {
+	transition: opacity 0.65s ease;
+}
+
+.mpq-app-root .mpq-sky-dawn,
+.mpq-app-root .mpq-sky-day,
+.mpq-app-root .mpq-sky-sunset,
+.mpq-app-root .mpq-sky-night,
+.mpq-app-root .mpq-win-moon {
+	opacity: 0;
+}
+
+.mpq-app-root .mpq-bulb-halo {
+	opacity: 0.16;
+}
+
+.mpq-app-root .mpq-room-tint {
+	fill: transparent;
+	transition: fill 0.65s ease, opacity 0.65s ease;
+}
+
+.mpq-app-root .mpq-sun-beam {
+	opacity: 0.14;
+	transition: opacity 0.65s ease;
+}
+
+.mpq-app-root[data-time-of-day="dawn"] .mpq-sky-dawn { opacity: 1; }
+.mpq-app-root[data-time-of-day="dawn"] .mpq-room-tint { fill: #ff9eb5; opacity: 0.11; }
+.mpq-app-root[data-time-of-day="dawn"] .mpq-sun-beam { opacity: 0.16; }
+
+.mpq-app-root[data-time-of-day="day"] .mpq-sky-day { opacity: 1; }
+.mpq-app-root[data-time-of-day="day"] .mpq-room-tint { fill: transparent; opacity: 0; }
+.mpq-app-root[data-time-of-day="day"] .mpq-sun-beam { opacity: 0.16; }
+
+.mpq-app-root[data-time-of-day="sunset"] .mpq-sky-sunset { opacity: 1; }
+.mpq-app-root[data-time-of-day="sunset"] .mpq-room-tint { fill: #f67436; opacity: 0.16; }
+.mpq-app-root[data-time-of-day="sunset"] .mpq-sun-beam { opacity: 0.2; }
+.mpq-app-root[data-time-of-day="sunset"] .mpq-bulb-halo { opacity: 0.52; }
+
+.mpq-app-root[data-time-of-day="night"] .mpq-sky-night { opacity: 1; }
+.mpq-app-root[data-time-of-day="night"] .mpq-win-sun { opacity: 0; }
+.mpq-app-root[data-time-of-day="night"] .mpq-win-moon { opacity: 1; }
+.mpq-app-root[data-time-of-day="night"] .mpq-room-tint { fill: #1c1f40; opacity: 0.42; }
+.mpq-app-root[data-time-of-day="night"] .mpq-sun-beam { opacity: 0; }
+.mpq-app-root[data-time-of-day="night"] .mpq-bulb-halo { opacity: 0.96; }
+
+.mpq-app-root .mpq-star-twinkle {
+	animation: mpqTwinkle 2.2s ease-in-out infinite;
+}
+
+.mpq-app-root .mpq-star-twinkle:nth-child(even) {
+	animation-delay: 1.1s;
+}
+
+/* ==========================================================================
+   v1.1.0: Interactive Direct-in-Room Props Overlay
+   ========================================================================== */
+.mpq-app-root .mpq-props-layer {
+	position: absolute;
+	inset: 0;
+	z-index: 4;
+	pointer-events: none;
+}
+
+.mpq-app-root .mpq-prop-btn {
+	position: absolute;
+	pointer-events: auto;
+	background: rgba(255, 250, 245, 0.92);
+	border: 2.5px solid #ffd2b2;
+	border-radius: 16px;
+	padding: 4px 5px 3px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1px;
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
+	box-shadow: 0 6px 14px rgba(138, 52, 14, 0.16);
+	transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+	font-family: inherit;
+	color: var(--mpq-cocoa);
+	z-index: 5;
+}
+
+.mpq-app-root .mpq-prop-btn[data-mode="click"] {
+	cursor: pointer;
+}
+
+.mpq-app-root .mpq-prop-btn svg {
+	width: 46px;
+	height: 38px;
+	display: block;
+	pointer-events: none;
+}
+
+.mpq-app-root .mpq-prop-tag {
+	font-size: 9.5px;
+	font-weight: 900;
+	color: var(--mpq-primary-deep);
+	white-space: nowrap;
+	line-height: 1.1;
+	pointer-events: none;
+}
+
+.mpq-app-root .mpq-prop-btn:hover {
+	transform: scale(1.08) translateY(-2px);
+	border-color: var(--mpq-primary);
+	box-shadow: 0 9px 20px rgba(246, 116, 54, 0.3);
+	z-index: 9;
+}
+
+.mpq-app-root .mpq-prop-btn.is-dragging {
+	cursor: grabbing;
+	transform: scale(1.16) rotate(-6deg);
+	box-shadow: 0 14px 28px rgba(138, 52, 14, 0.32);
+	border-color: var(--mpq-primary);
+	z-index: 25;
+	transition: none;
+}
+
+.mpq-app-root .mpq-prop-btn.is-done {
+	opacity: 0.72;
+	border-color: #9be1be;
+	background: rgba(235, 252, 243, 0.9);
+}
+
+.mpq-app-root .mpq-prop-btn.is-done .mpq-prop-tag {
+	color: #197948;
+}
+
+.mpq-app-root .mpq-prop-btn.is-spotlight {
+	border-color: var(--mpq-primary);
+	animation: mpqPropPulse 1.1s ease-in-out infinite;
+	z-index: 12;
+}
+
+/* Spacious non-overlapping coordinates matching the 640x420 SVG room */
+.mpq-app-root .mpq-prop-food-tray { left: 3%; bottom: 8%; }
+.mpq-app-root .mpq-prop-cat-wand { left: 3.5%; top: 53%; }
+.mpq-app-root .mpq-prop-cat-stick { left: 13.5%; top: 53%; }
+.mpq-app-root .mpq-prop-sand-bucket { left: 62.5%; bottom: 10%; }
+.mpq-app-root .mpq-prop-brush { left: 67%; top: 37%; }
+.mpq-app-root .mpq-prop-camera { right: 3%; top: 10%; }
+.mpq-app-root .mpq-prop-scoop { right: 2.5%; bottom: 10%; }
+
+/* Sand Bucket automatic tilt & pour animation */
+.mpq-app-root .mpq-prop-sand-bucket.is-pouring {
+	animation: mpqBucketPour 1.15s ease-in-out forwards;
+}
+
+.mpq-app-root .mpq-sand-pour-fx.is-active {
+	opacity: 1;
+	animation: mpqSandStream 1.15s ease-in-out forwards;
+}
+
+.mpq-app-root .mpq-litter-sparkles.is-visible {
+	opacity: 1;
+}
+
+.mpq-app-root .mpq-litter-waste.is-cleaned {
+	opacity: 0;
+	transition: opacity 0.4s ease;
+}
+
+/* Highlight drop target rings during drag or quest guide */
+.mpq-app-root .mpq-room-card[data-guide="feed_cat"] .mpq-drop-bowl,
+.mpq-app-root .mpq-room-card[data-active-drag="food_tray"] .mpq-drop-bowl {
+	opacity: 0.95;
+	animation: mpqRingPulse 1s ease-in-out infinite;
+}
+
+.mpq-app-root .mpq-room-card[data-guide="clean_waste"] .mpq-drop-litter,
+.mpq-app-root .mpq-room-card[data-active-drag="litter_scoop"] .mpq-drop-litter {
+	opacity: 0.95;
+	animation: mpqRingPulse 1s ease-in-out infinite;
+}
+
+.mpq-app-root .mpq-room-card[data-guide="play_cat"] .mpq-drop-cat,
+.mpq-app-root .mpq-room-card[data-guide="brush_fur"] .mpq-drop-cat,
+.mpq-app-root .mpq-room-card[data-active-drag="cat_wand"] .mpq-drop-cat,
+.mpq-app-root .mpq-room-card[data-active-drag="cat_stick"] .mpq-drop-cat,
+.mpq-app-root .mpq-room-card[data-active-drag="brush"] .mpq-drop-cat {
+	opacity: 0.9;
+	animation: mpqRingPulse 1s ease-in-out infinite;
+}
+
+/* Interactive Progress Meter (Brush / Toy strokes) */
+.mpq-app-root .mpq-action-meter {
+	position: absolute;
+	bottom: 12px;
+	left: 50%;
+	transform: translateX(-50%);
+	background: rgba(255, 255, 255, 0.96);
+	border: 2px solid var(--mpq-primary);
+	border-radius: var(--mpq-radius-pill);
+	padding: 5px 14px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 12px;
+	font-weight: 900;
+	color: var(--mpq-primary-deep);
+	box-shadow: 0 8px 18px rgba(138, 52, 14, 0.22);
+	z-index: 20;
+	white-space: nowrap;
+}
+
+.mpq-app-root .mpq-action-meter[hidden] {
+	display: none !important;
+}
+
+.mpq-app-root .mpq-meter-track {
+	width: 74px;
+	height: 9px;
+	border-radius: 99px;
+	background: #ffe1cc;
+	overflow: hidden;
+}
+
+.mpq-app-root .mpq-meter-fill {
+	height: 100%;
+	background: linear-gradient(90deg, #f67436, #ffd166);
+	transition: width 0.22s ease;
+}
+
+/* Camera Viewfinder Overlay */
+.mpq-app-root .mpq-viewfinder {
+	position: absolute;
+	inset: 14% 26% 12% 26%;
+	z-index: 18;
+	pointer-events: none;
+}
+
+.mpq-app-root .mpq-viewfinder[hidden] {
+	display: none !important;
+}
+
+.mpq-app-root .mpq-vf-corner {
+	position: absolute;
+	width: 24px;
+	height: 24px;
+	border: 4px solid #ffffff;
+	filter: drop-shadow(0 2px 6px rgba(90, 46, 27, 0.45));
+}
+
+.mpq-app-root .mpq-vf-tl { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 8px; }
+.mpq-app-root .mpq-vf-tr { top: 0; right: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 8px; }
+.mpq-app-root .mpq-vf-bl { bottom: 0; left: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 8px; }
+.mpq-app-root .mpq-vf-br { bottom: 0; right: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 8px; }
+
+.mpq-app-root .mpq-vf-rec {
+	position: absolute;
+	top: -26px;
+	left: 50%;
+	transform: translateX(-50%);
+	background: #e03e2d;
+	color: #ffffff;
+	font-size: 11px;
+	font-weight: 900;
+	padding: 2px 10px;
+	border-radius: 99px;
+	white-space: nowrap;
+}
+
+/* Polaroid Snapshot Popup */
+.mpq-app-root .mpq-polaroid-pop {
+	position: absolute;
+	right: 16px;
+	bottom: 18px;
+	z-index: 22;
+	animation: mpqPolaroidIn 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+	pointer-events: none;
+}
+
+.mpq-app-root .mpq-polaroid-pop[hidden] {
+	display: none !important;
+}
+
+.mpq-app-root .mpq-polaroid-frame {
+	background: #ffffff;
+	padding: 8px 8px 10px;
+	border-radius: 8px;
+	box-shadow: 0 12px 26px rgba(63, 32, 19, 0.35);
+	transform: rotate(6deg);
+	width: 108px;
+	text-align: center;
+}
+
+.mpq-app-root .mpq-polaroid-photo {
+	position: relative;
+	background: #fff3e6;
+	border-radius: 4px;
+	padding: 6px;
+}
+
+.mpq-app-root .mpq-polaroid-photo img {
+	width: 100%;
+	height: auto;
+	display: block;
+	mix-blend-mode: multiply;
+}
+
+.mpq-app-root .mpq-polaroid-stars {
+	position: absolute;
+	top: 2px;
+	right: 4px;
+	font-size: 12px;
+}
+
+.mpq-app-root .mpq-polaroid-caption {
+	display: block;
+	margin-top: 5px;
+	font-size: 11px;
+	font-weight: 900;
+	color: var(--mpq-primary-deep);
+}
+
+/* How-to Banner inside Quest tab */
+.mpq-app-root .mpq-howto-banner {
+	background: #fff2e4;
+	border: 1.5px solid #ffd5b8;
+	border-radius: 13px;
+	padding: 7px 11px;
+	font-size: 11.8px;
+	color: var(--mpq-cocoa);
+	margin-bottom: 9px;
+}
+
+/* Quest Action Button ("Thực hiện →") */
+.mpq-app-root .mpq-btn-guide {
+	background: #fff0e2;
+	color: var(--mpq-primary-deep);
+	border: 2px solid var(--mpq-primary);
+}
+
+.mpq-app-root .mpq-btn-guide:hover {
+	background: var(--mpq-primary);
+	color: #ffffff;
+}
+
+/* New Keyframes */
+@keyframes mpqPropPulse {
+	0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(246, 116, 54, 0.65); }
+	50% { transform: scale(1.1); box-shadow: 0 0 0 11px rgba(246, 116, 54, 0); }
+}
+
+@keyframes mpqRingPulse {
+	0%, 100% { transform: scale(1); opacity: 0.6; }
+	50% { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes mpqBucketPour {
+	0% { transform: translate(0, 0) rotate(0deg); }
+	30% { transform: translate(18px, -24px) rotate(52deg); }
+	72% { transform: translate(18px, -24px) rotate(58deg); }
+	100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes mpqSandStream {
+	0% { opacity: 0; }
+	20%, 80% { opacity: 1; }
+	100% { opacity: 0; }
+}
+
+@keyframes mpqPolaroidIn {
+	from { opacity: 0; transform: scale(0.5) rotate(-14deg) translateY(18px); }
+	to { opacity: 1; transform: scale(1) rotate(0deg) translateY(0); }
+}
+
+@media (max-width: 600px) {
+	.mpq-app-root .mpq-prop-btn svg {
+		width: 34px;
+		height: 28px;
+	}
+	.mpq-app-root .mpq-prop-tag {
+		font-size: 8px;
+	}
+	.mpq-app-root .mpq-time-label {
+		display: none;
+	}
+	.mpq-app-root .mpq-prop-cat-stick {
+		left: 16%;
+	}
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 980px) {
+	.mpq-app-root .mpq-grid {
+		grid-template-columns: 1fr;
+	}
+	.mpq-app-root .mpq-quest-list {
+		max-height: none;
+	}
+}
+
+@media (max-width: 600px) {
+	.mpq-app-root .mpq-stage {
+		padding: 16px 14px 20px;
+		border-radius: 22px;
+	}
+	.mpq-app-root .mpq-topbar {
+		grid-template-columns: 1fr auto;
+	}
+	.mpq-app-root .mpq-clock-wrap {
+		display: none;
+	}
+	.mpq-app-root .mpq-profile-row {
+		flex-wrap: wrap;
+	}
+	.mpq-app-root .mpq-quest-card {
+		flex-wrap: wrap;
+	}
+	.mpq-app-root .mpq-voucher-ticket {
+		flex-wrap: wrap;
+	}
+	.mpq-app-root .mpq-wallet-item {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
