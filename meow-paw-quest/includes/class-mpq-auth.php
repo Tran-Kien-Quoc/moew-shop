@@ -34,9 +34,14 @@ if ( ! class_exists( 'MPQ_Auth' ) ) {
 			add_action( 'wp_ajax_mpq_auth_nonce', array( __CLASS__, 'handle_fresh_nonce' ) );
 			add_action( 'wp_ajax_nopriv_mpq_auth_nonce', array( __CLASS__, 'handle_fresh_nonce' ) );
 
+			add_action( 'wp_ajax_mpq_auth_login', array( __CLASS__, 'handle_login' ) );
 			add_action( 'wp_ajax_nopriv_mpq_auth_login', array( __CLASS__, 'handle_login' ) );
+
+			add_action( 'wp_ajax_mpq_auth_register', array( __CLASS__, 'handle_register' ) );
 			add_action( 'wp_ajax_nopriv_mpq_auth_register', array( __CLASS__, 'handle_register' ) );
+
 			add_action( 'wp_ajax_mpq_auth_logout', array( __CLASS__, 'handle_logout' ) );
+			add_action( 'wp_ajax_nopriv_mpq_auth_logout', array( __CLASS__, 'handle_logout' ) );
 		}
 
 		/**
@@ -70,9 +75,35 @@ if ( ! class_exists( 'MPQ_Auth' ) ) {
 			if ( ! defined( 'DONOTCACHEDB' ) ) {
 				define( 'DONOTCACHEDB', true );
 			}
-			nocache_headers();
-			header( 'Cache-Control: no-store, no-cache, must-revalidate, max-age=0' );
-			header( 'Pragma: no-cache' );
+			if ( ! headers_sent() ) {
+				nocache_headers();
+				header( 'Cache-Control: no-store, no-cache, must-revalidate, max-age=0' );
+				header( 'Pragma: no-cache' );
+			}
+		}
+
+		/**
+		 * Detects whether the site/request uses HTTPS, including behind reverse proxies.
+		 *
+		 * @return bool
+		 */
+		private static function is_https_request() {
+			if ( is_ssl() ) {
+				return true;
+			}
+			if ( ! empty( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) && false !== stripos( wp_unslash( $_SERVER['HTTP_X_FORWARDED_PROTO'] ), 'https' ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+				return true;
+			}
+			if ( ! empty( $_SERVER['HTTP_X_FORWARDED_SSL'] ) && 'on' === strtolower( wp_unslash( $_SERVER['HTTP_X_FORWARDED_SSL'] ) ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+				return true;
+			}
+			if ( ! empty( $_SERVER['HTTP_CF_VISITOR'] ) && false !== stripos( wp_unslash( $_SERVER['HTTP_CF_VISITOR'] ), '"https"' ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+				return true;
+			}
+			if ( 0 === stripos( home_url(), 'https://' ) || 0 === stripos( site_url(), 'https://' ) ) {
+				return true;
+			}
+			return false;
 		}
 
 		/**
@@ -127,7 +158,7 @@ if ( ! class_exists( 'MPQ_Auth' ) ) {
 				'mpq-auth-script',
 				'mpqAuthConfig',
 				array(
-					'ajaxUrl'   => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
+					'ajaxUrl'   => esc_url_raw( admin_url( 'admin-ajax.php', 'relative' ) ),
 					'gameUrl'   => esc_url_raw( $mpq_game_url ),
 					'logoUrl'   => esc_url_raw( MPQ_PLUGIN_URL . 'assets/images/logo-cat.jpg' ),
 					'isPreview' => false,
@@ -383,6 +414,10 @@ if ( ! class_exists( 'MPQ_Auth' ) ) {
 				wp_send_json_error( array( 'message' => 'Phiên làm việc đã hết hạn, vui lòng tải lại trang.' ), 403 );
 			}
 
+			if ( is_user_logged_in() ) {
+				wp_send_json_error( array( 'message' => 'Bạn đang đăng nhập sẵn. Vui lòng tải lại trang hoặc đăng xuất trước khi đăng nhập tài khoản khác.' ), 400 );
+			}
+
 			$mpq_identifier = isset( $_POST['identifier'] ) ? sanitize_text_field( wp_unslash( $_POST['identifier'] ) ) : '';
 			$mpq_password   = isset( $_POST['password'] ) ? (string) wp_unslash( $_POST['password'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 			$mpq_remember   = ! empty( $_POST['remember'] );
@@ -406,7 +441,8 @@ if ( ! class_exists( 'MPQ_Auth' ) ) {
 				'remember'      => $mpq_remember,
 			);
 
-			$mpq_user = wp_signon( $mpq_creds, is_ssl() );
+			// Respect HTTPS (including behind reverse proxies) without breaking HTTP local/staging sites.
+			$mpq_user = wp_signon( $mpq_creds, self::is_https_request() );
 			if ( is_wp_error( $mpq_user ) ) {
 				$mpq_err_msg = wp_strip_all_tags( $mpq_user->get_error_message() );
 				if ( '' === $mpq_err_msg ) {
@@ -446,6 +482,10 @@ if ( ! class_exists( 'MPQ_Auth' ) ) {
 
 			if ( ! check_ajax_referer( self::NONCE_ACTION, 'mpq_auth_nonce', false ) ) {
 				wp_send_json_error( array( 'message' => 'Phiên làm việc đã hết hạn, vui lòng tải lại trang.' ), 403 );
+			}
+
+			if ( is_user_logged_in() ) {
+				wp_send_json_error( array( 'message' => 'Bạn đang đăng nhập một tài khoản. Vui lòng đăng xuất trước khi đăng ký tài khoản mới.' ), 400 );
 			}
 
 			$mpq_full_name = isset( $_POST['full_name'] ) ? sanitize_text_field( wp_unslash( $_POST['full_name'] ) ) : '';
@@ -531,7 +571,7 @@ if ( ! class_exists( 'MPQ_Auth' ) ) {
 
 			// Automatically sign in the newly registered user cleanly.
 			wp_set_current_user( $mpq_user_id );
-			wp_set_auth_cookie( $mpq_user_id, true, is_ssl() );
+			wp_set_auth_cookie( $mpq_user_id, true, self::is_https_request() );
 
 			wp_send_json_success(
 				array(
@@ -552,7 +592,9 @@ if ( ! class_exists( 'MPQ_Auth' ) ) {
 				wp_send_json_error( array( 'message' => 'Phiên làm việc đã hết hạn, vui lòng tải lại trang.' ), 403 );
 			}
 
-			wp_logout();
+			if ( is_user_logged_in() ) {
+				wp_logout();
+			}
 
 			wp_send_json_success(
 				array(

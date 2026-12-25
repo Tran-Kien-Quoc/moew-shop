@@ -6,6 +6,14 @@
    ========================================================================== */
 
 .mpq-app-root {
+	/*
+	 * Break out of narrow theme content columns while staying centered.
+	 * The game is designed as a two-column desktop layout and needs a
+	 * wider canvas than the common 600-700px WordPress post container.
+	 */
+	width: min(1200px, calc(100vw - 40px));
+	max-width: 1200px;
+	margin: 18px 0 18px calc(50% - 50vw + 20px);
 	--mpq-primary: #f67436;
 	--mpq-primary-dark: #de5a1e;
 	--mpq-primary-deep: #b84212;
@@ -1779,5 +1787,14 @@
 	.mpq-app-root .mpq-wallet-item {
 		flex-direction: column;
 		align-items: flex-start;
+	}
+}
+
+
+/* Theme-independent full-width game canvas and safe mobile gutters. */
+@media (max-width: 600px) {
+	.mpq-app-root {
+		width: calc(100vw - 24px);
+		margin: 12px 0 12px calc(50% - 50vw + 12px);
 	}
 }

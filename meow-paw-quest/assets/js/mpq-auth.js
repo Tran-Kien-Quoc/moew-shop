@@ -88,6 +88,66 @@
 		label.textContent = labels[score];
 	}
 
+	function mpqNormalizeAjaxUrl(url) {
+		if (typeof url !== 'string') { return ''; }
+		var trimmed = url.trim();
+		if (!trimmed) { return ''; }
+		if (/^\/(?!\/)/.test(trimmed)) {
+			return trimmed;
+		}
+		if (/^https?:\/\//i.test(trimmed)) {
+			try {
+				var parsedUrl = new URL(trimmed, window.location.href);
+				if (parsedUrl.hostname === window.location.hostname && parsedUrl.port === window.location.port) {
+					return parsedUrl.pathname + parsedUrl.search;
+				}
+				return parsedUrl.href;
+			} catch (e) {
+				return trimmed;
+			}
+		}
+		return '';
+	}
+
+	function mpqGetAjaxUrl() {
+		// Prefer the URL localized by PHP. Fall back safely if page-cache/minification
+		// strips the inline config on the public auth page.
+		var configured = mpqNormalizeAjaxUrl(mpqAuthCfg && (mpqAuthCfg.ajaxUrl || mpqAuthCfg.ajax_url));
+		if (configured) {
+			return configured;
+		}
+		var globalAjax = mpqNormalizeAjaxUrl(window.ajaxurl);
+		if (globalAjax) {
+			return globalAjax;
+		}
+		// This plugin's supported site setup installs WordPress at the domain root.
+		return window.location.origin + '/wp-admin/admin-ajax.php';
+	}
+
+	function mpqFormatErrorMessage(err) {
+		if (err && err.message && err.message !== 'Failed to fetch' && err.message !== 'Load failed') {
+			return err.message;
+		}
+		return 'Lỗi kết nối máy chủ, vui lòng thử lại.';
+	}
+
+	function mpqFetchFreshNonce() {
+		// This endpoint intentionally does not require an existing nonce.
+		var prevNonce = mpqAuthNonce;
+		mpqAuthNonce = '';
+		return mpqAuthPost('mpq_auth_nonce', {}).then(function (resp) {
+			if (!resp || !resp.success || !resp.data || !resp.data.fresh_nonce) {
+				mpqAuthNonce = prevNonce;
+				throw new Error((resp && resp.data && resp.data.message) ? resp.data.message : 'Không thể khởi tạo phiên đăng nhập.');
+			}
+			mpqAuthNonce = resp.data.fresh_nonce;
+			return resp.data;
+		}, function (err) {
+			mpqAuthNonce = prevNonce;
+			throw err;
+		});
+	}
+
 	function mpqAuthPost(action, dataObj) {
 		var formData = new FormData();
 		formData.append('action', action);
@@ -98,12 +158,27 @@
 			formData.append(k, dataObj[k]);
 		});
 
-		return window.fetch(mpqAuthCfg.ajaxUrl, {
+		var ajaxUrl = mpqGetAjaxUrl();
+		return window.fetch(ajaxUrl, {
 			method: 'POST',
 			credentials: 'same-origin',
 			cache: 'no-store',
 			body: formData
-		}).then(function (resp) { return resp.json(); });
+		}).then(function (resp) {
+			return resp.text().then(function (body) {
+				var parsed;
+				try { parsed = JSON.parse(body); } catch (e) {
+					throw new Error('Máy chủ trả về dữ liệu không hợp lệ (HTTP ' + resp.status + ').');
+				}
+				if (!parsed || typeof parsed !== 'object') {
+					throw new Error('Máy chủ phản hồi không hợp lệ (HTTP ' + resp.status + ').');
+				}
+				if (!resp.ok && parsed.success !== false) {
+					throw new Error((parsed.data && parsed.data.message) ? parsed.data.message : 'Lỗi máy chủ HTTP ' + resp.status);
+				}
+				return parsed;
+			});
+		});
 	}
 
 	function mpqBootAuth(root) {
@@ -173,10 +248,22 @@
 					return;
 				}
 
-				mpqAuthPost('mpq_auth_login', {
-					identifier: identifier,
-					password: password,
-					remember: remember
+				mpqFetchFreshNonce().then(function (authState) {
+					if (authState && authState.logged_in && authState.user) {
+						return {
+							success: true,
+							data: {
+								message: 'Bạn đã đăng nhập sẵn rồi! 🧡',
+								fresh_nonce: authState.fresh_nonce,
+								user: authState.user
+							}
+						};
+					}
+					return mpqAuthPost('mpq_auth_login', {
+						identifier: identifier,
+						password: password,
+						remember: remember
+					});
 				}).then(function (resp) {
 					mpqAuthBusy = false;
 					if (btn) { btn.disabled = false; btn.textContent = 'Đăng nhập ngay 🧡'; }
@@ -187,10 +274,10 @@
 					if (resp.data.fresh_nonce) { mpqAuthNonce = resp.data.fresh_nonce; }
 					mpqShowAlert(root, resp.data.message || 'Đăng nhập thành công!', true);
 					mpqRenderLoggedIn(root, resp.data.user);
-				}).catch(function () {
+				}).catch(function (err) {
 					mpqAuthBusy = false;
 					if (btn) { btn.disabled = false; btn.textContent = 'Đăng nhập ngay 🧡'; }
-					mpqShowAlert(root, 'Lỗi kết nối máy chủ, vui lòng thử lại.', false);
+					mpqShowAlert(root, mpqFormatErrorMessage(err), false);
 				});
 			});
 		}
@@ -244,11 +331,26 @@
 					return;
 				}
 
-				mpqAuthPost('mpq_auth_register', payload)
+				mpqFetchFreshNonce()
+					.then(function (authState) {
+						if (authState && authState.logged_in && authState.user) {
+							return {
+								success: false,
+								data: {
+									message: 'Bạn đang đăng nhập một tài khoản. Vui lòng đăng xuất trước khi đăng ký tài khoản mới.',
+									user: authState.user
+								}
+							};
+						}
+						return mpqAuthPost('mpq_auth_register', payload);
+					})
 					.then(function (resp) {
 						mpqAuthBusy = false;
 						if (btn) { btn.disabled = false; btn.textContent = 'Đăng ký & lưu tài khoản 🎉'; }
 						if (!resp || !resp.success) {
+							if (resp && resp.data && resp.data.user) {
+								mpqRenderLoggedIn(root, resp.data.user);
+							}
 							mpqShowAlert(root, (resp && resp.data && resp.data.message) ? resp.data.message : 'Đăng ký thất bại.', false);
 							return;
 						}
@@ -258,10 +360,10 @@
 						mpqShowAlert(root, resp.data.message || 'Đăng ký thành công!', true);
 						mpqRenderLoggedIn(root, resp.data.user);
 					})
-					.catch(function () {
+					.catch(function (err) {
 						mpqAuthBusy = false;
 						if (btn) { btn.disabled = false; btn.textContent = 'Đăng ký & lưu tài khoản 🎉'; }
-						mpqShowAlert(root, 'Lỗi kết nối máy chủ, vui lòng thử lại.', false);
+						mpqShowAlert(root, mpqFormatErrorMessage(err), false);
 					});
 			});
 		}
@@ -278,14 +380,30 @@
 					return;
 				}
 
-				mpqAuthPost('mpq_auth_logout', {})
+				if (mpqAuthBusy) { return; }
+				mpqAuthBusy = true;
+				logoutBtn.disabled = true;
+
+				mpqFetchFreshNonce()
+					.then(function () { return mpqAuthPost('mpq_auth_logout', {}); })
 					.then(function (resp) {
-						if (resp && resp.data && resp.data.fresh_nonce) {
+						mpqAuthBusy = false;
+						logoutBtn.disabled = false;
+						if (!resp || !resp.success) {
+							mpqShowAlert(root, (resp && resp.data && resp.data.message) ? resp.data.message : 'Không thể đăng xuất, vui lòng thử lại.', false);
+							return;
+						}
+						if (resp.data && resp.data.fresh_nonce) {
 							mpqAuthNonce = resp.data.fresh_nonce;
 						}
 						mpqRenderLoggedIn(root, null);
 						mpqSwitchAuthTab(root, 'login');
 						mpqShowAlert(root, 'Bạn đã đăng xuất an toàn.', true);
+					})
+					.catch(function (err) {
+						mpqAuthBusy = false;
+						logoutBtn.disabled = false;
+						mpqShowAlert(root, mpqFormatErrorMessage(err), false);
 					});
 			});
 		}
@@ -312,12 +430,21 @@
 						mpqRenderLoggedIn(root, resp.data.user);
 					}
 				}
+			})
+			.catch(function () {
+				// Non-fatal on initial load; submit handlers request a fresh nonce again.
 			});
 	}
 
-	document.addEventListener('DOMContentLoaded', function () {
+	function mpqInitAllAuth() {
 		document.querySelectorAll('[data-mpq-auth="true"]').forEach(function (root) {
 			mpqBootAuth(root);
 		});
-	});
+	}
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', mpqInitAllAuth);
+	} else {
+		mpqInitAllAuth();
+	}
 })();

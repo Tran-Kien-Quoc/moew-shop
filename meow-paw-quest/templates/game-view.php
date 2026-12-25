@@ -507,7 +507,7 @@ $mpq_logo_src      = isset( $mpq_logo_url ) ? (string) $mpq_logo_url : MPQ_PLUGI
 					</div>
 
 					<!-- Guest Login Banner (shown only when logged out) -->
-					<div class="mpq-guest-banner" data-mpq-guest-banner hidden>
+					<div class="mpq-guest-banner" data-mpq-guest-banner>
 						<span>Chưa có phiên tài khoản để lưu điểm <strong>Paw Points</strong>, chuỗi ngày <strong>Streak</strong> và đổi mã giảm giá!</span>
 						<a href="#" class="mpq-btn-pill mpq-btn-primary" data-mpq-login-link>Đăng nhập / Đăng ký</a>
 					</div>

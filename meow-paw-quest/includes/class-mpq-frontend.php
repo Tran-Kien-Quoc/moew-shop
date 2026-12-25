@@ -105,7 +105,9 @@ if ( ! class_exists( 'MPQ_Frontend' ) ) {
 				: home_url( '/' );
 
 			$mpq_runtime_config = array(
-				'ajaxUrl'      => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
+				// The storefront runs over HTTPS; force a secure AJAX URL even when
+				// the hosting proxy leaves WordPress's home/site URL set to HTTP.
+				'ajaxUrl'      => esc_url_raw( set_url_scheme( admin_url( 'admin-ajax.php' ), 'https' ) ),
 				'logoUrl'      => esc_url_raw( MPQ_PLUGIN_URL . 'assets/images/logo-cat.jpg' ),
 				'shopUrl'      => esc_url_raw( $mpq_shop_url ),
 				'gameTitle'    => (string) $mpq_settings['game_title'],
@@ -115,6 +117,8 @@ if ( ! class_exists( 'MPQ_Frontend' ) ) {
 			);
 
 			wp_localize_script( 'mpq-game-script', 'mpqRuntimeConfig', $mpq_runtime_config );
+			// Compatibility alias for cached/older frontend bundles.
+			wp_localize_script( 'mpq-game-script', 'mpqGameConfig', $mpq_runtime_config );
 		}
 
 		/**

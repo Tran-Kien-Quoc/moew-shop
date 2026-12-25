@@ -3,7 +3,7 @@
  * Plugin Name: Meow Paw Quest - Trò Chơi Mèo Đổi Voucher
  * Plugin URI:  https://example.com/meow-paw-quest
  * Description: Trò chơi chibi chăm sóc mèo hằng ngày cho WordPress & WooCommerce. Làm 6 nhiệm vụ nhận EXP & Paw Points, tăng cấp danh hiệu (Người nuôi mèo → Con siêu sen → Hoàng thượng yêu con sen), chuỗi Streak ngày truy cập, và đổi mã giảm giá 15%, 20%, 30% lưu trữ riêng bằng MySQL.
- * Version:     1.2.2
+ * Version:     1.2.8
  * Author:      Meow Paw Quest Studio
  * Text Domain: meow-paw-quest
  * Requires at least: 5.8
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'MPQ_VERSION' ) ) {
-	define( 'MPQ_VERSION', '1.2.2' );
+	define( 'MPQ_VERSION', '1.2.8' );
 }
 if ( ! defined( 'MPQ_PLUGIN_FILE' ) ) {
 	define( 'MPQ_PLUGIN_FILE', __FILE__ );

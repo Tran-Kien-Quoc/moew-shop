@@ -6,7 +6,18 @@
 (function () {
 	'use strict';
 
-	var mpqConfig = window.mpqRuntimeConfig || {};
+	// Runtime config can be omitted by page/cache optimizers on some shared hosts.
+	// Accept both localized object names and provide a safe WordPress AJAX fallback.
+	var mpqConfig = window.mpqRuntimeConfig || window.mpqGameConfig || {};
+	if (!mpqConfig.ajaxUrl) {
+		mpqConfig.ajaxUrl = mpqConfig.ajax_url || window.ajaxurl ||
+			(new URL('/wp-admin/admin-ajax.php', window.location.origin)).href;
+	}
+	if (!mpqConfig.logoUrl) { mpqConfig.logoUrl = ''; }
+	if (typeof mpqConfig.soundDefault === 'undefined') { mpqConfig.soundDefault = true; }
+	if (typeof mpqConfig.isPreview === 'undefined') { mpqConfig.isPreview = false; }
+	// Keep the normalized object visible for other MPQ scripts/extensions.
+	window.mpqRuntimeConfig = mpqConfig;
 
 	// Isolated state variable #1: Security nonce (refreshed via non-cached AJAX).
 	var mpqFreshNonce = '';
@@ -412,7 +423,7 @@
 		if (streakBest) { streakBest.textContent = 'Kỷ lục: ' + mpqStreakLongest; }
 		if (guestBanner) { guestBanner.hidden = mpqIsLoggedIn; }
 		if (accountActions) { accountActions.hidden = !mpqIsLoggedIn; }
-		if (loginLink) { loginLink.href = mpqLoginUrl; }
+		if (loginLink) { loginLink.href = mpqLoginUrl && mpqLoginUrl !== '#' ? mpqLoginUrl : (window.location.origin + '/wp-login.php?redirect_to=' + encodeURIComponent(window.location.href)); }
 		if (typeof window.mpqOnAuthStateChange === 'function') {
 			window.mpqOnAuthStateChange(mpqIsLoggedIn);
 		}
@@ -572,7 +583,8 @@
 		if (mpqFreshNonce) { formData.append('mpq_nonce', mpqFreshNonce); }
 		Object.keys(dataObj || {}).forEach(function (k) { formData.append(k, dataObj[k]); });
 
-		return window.fetch(mpqConfig.ajaxUrl, {
+		var ajaxEndpoint = mpqConfig.ajaxUrl || (window.location.origin + '/wp-admin/admin-ajax.php');
+		return window.fetch(ajaxEndpoint, {
 			method: 'POST',
 			credentials: 'same-origin',
 			cache: 'no-store',
@@ -1087,7 +1099,14 @@
 				}
 			})
 			.catch(function () {
-				mpqShowToast(root, 'Không thể tải dữ liệu trò chơi, vui lòng tải lại trang.', true);
+				// Fail open as a guest: keep the login/register entry visible instead of
+				// leaving the player panel and quests stuck in a permanent loading state.
+				mpqIsLoggedIn = false;
+				mpqLoginUrl = window.location.origin + '/wp-login.php?redirect_to=' + encodeURIComponent(window.location.href);
+				mpqRenderAll(root);
+				var questList = root.querySelector('[data-mpq-quest-list]');
+				if (questList) { questList.innerHTML = '<div class="mpq-empty-box">Không thể kết nối máy chủ. Bạn vẫn có thể đăng nhập; vui lòng tải lại trang sau.</div>'; }
+				mpqShowToast(root, 'Không thể kết nối máy chủ trò chơi. Đã hiển thị chế độ khách.', true);
 			});
 	}
 
